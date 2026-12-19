@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bartels Atindana</title>
+<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Resembles a minimalist academic homepage or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fafaf7,#161615);
+  --ink:light-dark(#222222,#e8e6e1);
+  --mute:light-dark(#6b6b66,#a3a19b);
+  --line:light-dark(#dedcd6,#33322f);
+  --acc:light-dark(#1e3a8a,#9db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.4px/1.6 "EB Garamond",Garamond,"Times New Roman",serif;overflow-x:clip}
+main{width:min(600px,100% - 40px);margin:0 auto;padding:36px 0 96px}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--mute)}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:40px;font-size:16.8px}
+nav a{text-decoration:none;padding:10px 2px}
+nav a.on,nav a:hover{text-decoration:underline}
+
+section{margin:0 0 56px}
+h2{font-size:22px;font-weight:500;margin:0 0 16px;letter-spacing:-0.01em}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}
+li{margin:0 0 8px;padding-left:2px}
+.contact{list-style:none;padding:0}
+.contact a{overflow-wrap:anywhere}
+
+/* plasmid map */
+.plasmid{margin:8px 0 40px}
+#map{display:block;width:100%;overflow:visible;font-family:inherit}
+#map .bb{fill:none;stroke:var(--line);stroke-width:1.5}
+#map .pname{text-anchor:middle;fill:var(--ink);font-weight:500;letter-spacing:.02em}
+#map .psub{text-anchor:middle;fill:var(--mute);font-style:italic}
+#map a{text-decoration:none}
+#map .part path{fill:var(--ink)}
+#map .part.live path{fill:var(--acc)}
+#map .part line{stroke:var(--mute);stroke-width:1}
+#map .part text{fill:var(--ink)}
+#map .part .role{fill:var(--mute);font-style:italic}
+#map .part.live .role{fill:var(--acc)}
+#map .part:hover path,#map .part:focus-visible path{opacity:.7}
+#map .part:hover text:first-of-type{text-decoration:underline}
+#map .part:focus-visible{outline:none}
+#map .tail{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 9;animation:run 1.6s linear infinite}
+#map .open{fill:var(--acc);font-style:italic}
+@keyframes run{to{stroke-dashoffset:-20}}
+#map .part{cursor:pointer}
+#map .part path{transition:opacity .2s}
+#map.picked .part:not(.sel) path{opacity:.28}
+#map.picked .part:not(.sel) text{opacity:.55}
+#map .part.sel text:first-of-type{font-weight:600}
+#detail{scroll-margin-top:16px}
+#detail .hint{font-style:italic;color:var(--mute);border-top:1px solid var(--line);padding-top:20px}
+#detail .part-role{font-style:normal;color:var(--ink)}
+#detail .part-role.live{color:var(--acc)}
+#detail .pager a:nth-child(2){color:var(--mute)}
+@media(prefers-reduced-motion:reduce){#map .tail{animation:none}}
+.plasmid figcaption{font-size:16px;color:var(--mute);margin:8px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:12px 0 0}
+.key span::before{content:"";display:inline-block;width:16px;height:9px;border-radius:2px;margin-right:6px;background:var(--ink)}
+.key .k2::before{background:var(--acc)}
+
+/* projects */
+article{padding:28px 0;border-top:1px solid var(--line)}
+.when{font-size:15.5px;color:var(--mute);font-style:italic;margin:0 0 4px}
+article h3{font-size:22px;line-height:1.25;font-weight:500;margin:0 0 8px}
+.pi{font-size:16px;color:var(--mute);margin:0 0 12px}
+.more{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px}
+.clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.clip p:last-child{margin:0}
+#writing > p{color:var(--mute)}
+[hidden]{display:none!important}
+.posts{list-style:none;padding:0;margin:8px 0 0}
+.posts li{margin:0;border-top:1px solid var(--line)}
+.posts a{display:block;padding:22px 0;text-decoration:none}
+.posts .when{display:block}
+.posts b{display:block;font-size:22px;font-weight:500;line-height:1.25;margin:0 0 6px}
+.posts a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.posts span:last-child{color:var(--mute)}
+.back{display:inline-block;font-size:16px;padding:8px 0;margin:0 0 20px;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.post h3{font-size:clamp(30px,6vw,40px);line-height:1.1;font-weight:500;margin:0 0 28px}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:16px}
+.pager a{padding:8px 0}
+blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid var(--line);font-style:italic}
+blockquote p{margin:0}
+blockquote cite{display:block;font-style:normal;font-size:16px;color:var(--mute)}
+blockquote cite::before{content:"— "}
+.portrait{margin:0 0 32px}
+.portrait img{display:block;width:100%;height:auto;border-radius:4px;background:var(--line)}
+.portrait figcaption{font-size:15px;font-style:italic;color:var(--mute);margin:8px 0 0}
+.hello{font-size:clamp(30px,6vw,40px);line-height:1.1;font-weight:500;margin:0 0 20px}
+#about h2{margin-top:40px}
+.motto{margin:40px 0 0;font-size:20px}
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Sections">
+    <a href="#about" class="on">about</a>
+    <a href="#research">research</a>
+    <a href="#writing">writing</a>
+    <a href="#contact">contact</a>
+  </nav>
+
+  <section class="page" id="about">
+    <figure class="portrait">
+      <img src="me.jpg" width="1200" height="960" alt="Bartels Ataanga Atindana on stage, speaking into a microphone and holding a presentation clicker, wearing an iGEM team member badge">
+      <figcaption>Pitching my startup at the iGEM Bioinnovation Summit</figcaption>
+    </figure>
+    <p class="hello">Hi! I’m Bartels.</p>
+    <p>I’m a senior at <a href="https://www.ashesi.edu.gh/">Ashesi University</a> in Ghana, studying Electrical and Electronic Engineering, though most days you’ll find me somewhere between a circuit, a petri dish and a set of differential equations.</p>
+    <p>Nearly everything I work on starts with a question from home. How do you catch prostate cancer early in a clinic with few resources? How does someone in a rural community reach a hospital in time during an emergency? Could bacteria pull gold back out of the e-waste piling up in our cities, or patch the sea walls that protect our coast?</p>
+    <p>Alongside research, I’m building a startup around accessible, affordable prostate cancer screening for men in low-resource settings. It began with a simple problem: there aren’t enough reliable early detection tools for men in sub-Saharan Africa.</p>
+    <p>A public policy course this past summer changed how I see all of this. I used to think a good solution would simply be adopted once it worked. Now I know ideas need people willing to carry them into policy, and I’d like to be one of them. I’ve been <a href="#writing">writing about that</a> too.</p>
+
+    <h2>What I’m working on</h2>
+    <ul>
+      <li>Right now I’m working on <a href="#detex">DETEX</a>, a cell-free diagnostic system that looks for prostate cancer through miRNAs in urine.</li>
+      <li>From fall 2026 I’m part of <a href="#last-mile">Reaching the Last Mile</a>, a qualitative study of community-run tricycle ambulances in the CHPS emergency referral system in Wa West District.</li>
+      <li>In synthetic biology, I’ve engineered bacteria to <a href="#e-gold">recover gold from e-waste</a> and to <a href="#pentacone">repair cracks in coastal defences</a>.</li>
+      <li>On the modelling side, I’ve built ODE models of <a href="#tumor-immune">tumor–immune dynamics</a> and a <a href="#cancer-burden">compartmental model of obesity-linked cancer burden in Ghana</a>.</li>
+      <li>My first project tested <a href="#hydrogels">natural-synthetic hydrogels</a> for holding water in loamy soil.</li>
+    </ul>
+
+    <blockquote class="motto"><p>“I am African not because I was born in Africa but because Africa was born in me.”</p><cite>Dr Kwame Nkrumah, a line I keep coming back to</cite></blockquote>
+  </section>
+
+  <section class="page" id="research" hidden>
+    <h2>Research</h2>
+    <figure class="plasmid">
+      <svg id="map" role="img" aria-label="My research drawn as a plasmid map, read clockwise from the origin of replication"></svg>
+      <figcaption>Read it clockwise. My first project is the origin of replication, where it all started. The second is the promoter that drove what came next, the third is the ribosome binding site where the work started to be read, and every project since is a coding sequence. There’s no terminator yet, because the translation is still going on.</figcaption>
+      <div class="key"><span>completed</span><span class="k2">ongoing</span></div>
+    </figure>
+    <div id="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="page" id="writing" hidden>
+    <h2>Writing</h2>
+    <p>Four reflections I wrote for POLS335, Introduction to Public Policy (Africa Health Collaborative), taught by Dr Titilayo Soremi at Ashesi University in summer 2026.</p>
+    <ul class="posts">
+      <li><a href="#the-journey"><span class="when">Reflection 1 · 23 June 2026</span><b>The Journey</b><span>“Public Policy is what the government does or does not do.”</span></a></li>
+      <li><a href="#context-matters"><span class="when">Reflection 2 · 26 June 2026</span><b>Context Matters</b><span>How a problem is framed or identified heavily influences the solution to it.</span></a></li>
+      <li><a href="#what-matters"><span class="when">Reflection 3 · 30 June 2026</span><b>What Matters?</b><span>Disease prevention is an area of science and research that means a lot to me…</span></a></li>
+      <li><a href="#more-to-know"><span class="when">Reflection 4 · 3 July 2026</span><b>There’s More to Know</b><span>Theories are an essential part of any discipline.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="page post" id="the-journey" hidden>
+      <a class="back" href="#writing">← All writing</a>
+      <p class="when">Reflection 1 · 23 June 2026</p>
+      <h3>The Journey</h3>
+      <div class="post-body">
+        <blockquote><p>“I am African not because I was born in Africa but because Africa was born in me.”</p><cite>Dr Kwame Nkrumah</cite></blockquote>
+        <p>“Public Policy is what the government does or does not do”. Of all the definitions that were given to public policy, this exposed a deeper aspect of the field I had previously not known. When an African government chooses inaction over action, it is not sheer resistance to the desires of the people but a reflection of the systems that have been in place far before the current leaders. For a country such as Ghana who during the Structural Adjustment Programs policy through coercion heeded to external actors and influences, the slow progress in terms of development can be attributed to the incrementalist culture that came with SAPs. Governments began to shift focus from what the people in the country needed (nationalism) to what makes them qualified for global loans and international trade because for them the policy instrument of treasure and organization were far more important than the contentions in the country.</p>
+        <p>The heart of public policy, though government-led, also runs on the ideas of the various policy actors which Kelechi Kalu makes clear. These actors include the populace, research institutions, etc whose ability to develop well-thought through ideas can heavily influence issues that move on to Agenda setting and could eventually gain action from government. It also became clear to me that the salient and urgent issues of the people would only be seen as such and addressed if the actors come up with ideas. Though the driving force for public policies, ideas must be contextualized to have the impact that is expected of public policies. Translating public policies from western countries have continuously failed calling for more contextualization and deeper look into the African society.</p>
+        <p>My key takeaway from the class content and discussion is the fact that I need to move from purely understanding policy processes to actively participating in them. I have often addressed the government from a blame point of view but knowing that I am a contributor even in my inaction regarding what occurs in the country does have repercussions and reminds me of the important quote by Dr Kwame Nkrumah.</p>
+      </div>
+  </section>
+
+  <section class="page post" id="context-matters" hidden>
+      <a class="back" href="#writing">← All writing</a>
+      <p class="when">Reflection 2 · 26 June 2026</p>
+      <h3>Context Matters</h3>
+      <div class="post-body">
+        <p>How a problem is framed or identified heavily influences the solution to it. This seems to cut through many sectors including entrepreneurship which is a critical part of my Ashesi education and experience. My startup which focuses on accessible and affordable prostate cancer diagnostics was born from a problem defined as the lack of reliable early detection screening tools for men in sub-Saharan Africa. This tremendously influenced how I approach the problem and the solution I finally came up with. During this phase of defining the problem, I realized there were so many angles that could be taken to address late prostate cancer diagnosis, but I selected my approach because it considered the needs of primary target group (men in low-resource settings).</p>
+        <p>This in many ways connects to problem definition under the policy process. The agenda setting stage is a very crucial phase which sets the stage for the other processes that could lead to the government’s action or inaction. This module gave me a glimpse and appreciation of the policy process. I understood from the class discussion that problem-solving is essentially what we do as people involved in the field of public policy. The process can be daunting especially in the African context where many veto players are present which further reduces the opportunity for adoption. The pressure then falls on us to identify the problem using a system thinking approach to ensure that the root causes are addressed all the time leading to better outcomes during policy evaluation (Ex-post) and not using copy-paste solutions from contexts that do not match ours at all.</p>
+        <p>Kelechi Kalu calls for more people to be involved in the policy process including civil society. Ideas run the policy making space and as rightly said, one head cannot go to council. This forces me to think beyond my immediate success and shift the lens to the problems around me and how they can be better addressed, inspiring the spirit of Ubuntu. I say this also in the hope that our leaders are equally willing to hear me since both groups must work together to ensure that salient and urgent problems are always at the top of the agenda.</p>
+      </div>
+  </section>
+
+  <section class="page post" id="what-matters" hidden>
+      <a class="back" href="#writing">← All writing</a>
+      <p class="when">Reflection 3 · 30 June 2026</p>
+      <h3>What Matters?</h3>
+      <div class="post-body">
+        <p>Disease prevention is an area of science and research that means a lot to me and learning the role of interests in defining which solutions come into play was eye-opening and awakening. Our discussion on interests shows that far more important is the interests that back a policy than the actual solutions in many cases. For instance, the case of Ghana who despite Indoor Residual Spraying being proven to work in many regions which were originally endemic, chooses to go on a new path to prevention. The question is no longer about efficacy but the delay that the avoidance of tried and tested methods is causing. For every year spent developing the vaccine locally, many more people are dying further devastating families and the economy as a whole.</p>
+        <p>As an entrepreneur in the health space, it makes me wonder if the government would be willing to adopt my solution when big players such as Big Pharma who have very deep interest are in opposition? I am more concerned also about the many brilliant solutions that have been ignored by African government as a result of the interest of external actors in the various sectors especially healthcare. I was of the view that vaccine offer permanent protection and prevent resurgence of the disease in the population but after reading into the program goals, it became clear that the institution was not set up for the collective good but that of the interests of the external actors that fund government initiatives.</p>
+        <p>The sad realization throughout this module is the unawareness levels of the nationals on the policies that drive their lives. I did not know all these things for a second and I concluded that once my solution was fully developed, governments were going to integrate it into the healthcare system. With the knowledge I have now, I understand the need for my involvement in policymaking. Though it would take time, I believe that becoming someone whose interests aligns with that of the citizens when given powers allow me to advocate for them and be the representation, they currently lack.</p>
+      </div>
+  </section>
+
+  <section class="page post" id="more-to-know" hidden>
+      <a class="back" href="#writing">← All writing</a>
+      <p class="when">Reflection 4 · 3 July 2026</p>
+      <h3>There’s More to Know</h3>
+      <div class="post-body">
+        <p>Theories are an essential part of any discipline. In engineering we have a lot of theories that govern how things operate and they help us postulate what new science can be. However, the theories in public policy seem to achieve a similar yet still different purpose. They mainly help us categorize, study causation and make generalizations. All of the theories discussed in class, I felt more connected to the Punctuated Equilibrium Theory (PET), this was mainly because of the presence of a punctuation after incrementalism had run its course. In the earlier days of the section, we established that what Africa needs in terms of policy is a move from stasis to punctuation where we are not just copying and pasting policies but are thinking deeply about the context and how it benefits the collective.</p>
+        <p>A competing policy image is what I believe would establish a punctuation in Africa’s public policy ecosystem. Africans have long seen themselves as victims of circumstance and continue to blame the Whiteman for its many failures. Though true because of the coercive mechanism that was used in policy transfer, we cannot allow that continue. This strong belief has led to us isolating ourselves from government and believing we are our own government. Though the sad reality in many African contexts, a competing image would be one where the government is actively involved in the different public domains. Instead of private actors being the face of important sectors like healthcare and education, the government must be seen as a heavy contributor and one whose interest aligns with the people.</p>
+        <p>The image of African politics and governance must change from a selfish agenda to one that focuses on collective growth and development. It is only when we see ourselves as part of the government and they also acknowledge it as well that we can exchange ideas and be involved in the reshaping of the continent.</p>
+        <p>I am now more aware of the public policy space in Africa than I was 2 weeks ago and this experience has been both enlightening and awakening for me as a young African innovator.</p>
+      </div>
+  </section>
+
+  <section class="page" id="contact" hidden>
+    <h2>Contact</h2>
+    <p>Reach out anytime. I also write on <a href="https://medium.com/@atindanabartels">Medium</a>.</p>
+    <ul class="contact">
+      <li>Email: <a href="mailto:bartels.atindana@ashesi.edu.gh">bartels.atindana@ashesi.edu.gh</a> or <a href="mailto:atindanabartels@gmail.com">atindanabartels@gmail.com</a></li>
+      <li>Phone: <a href="tel:+233257123120">+233 25 712 3120</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/bartels-atindana/">linkedin.com/in/bartels-atindana</a></li>
+      <li>Medium: <a href="https://medium.com/@atindanabartels">medium.com/@atindanabartels</a></li>
+    </ul>
+  </section>
+
+  <footer>Set in EB Garamond.</footer>
+</main>
+
+<script>
+{
+const P = [
+  {id:"last-mile", title:"Reaching the Last Mile: Assessing the Equity, Implementation, and Sustainability of Moving Health within the CHPS Emergency Referral System in Wa West District, Ghana",
+   short:"Reaching the Last Mile", when:"Fall 2026 – Fall 2027", s:24, e:40, state:"live",
+   pis:["Dr Disraeli Asante-Darko","Albert Bensusan","Dr Phyllis Swanzy-krah"],
+   body:["Ghana’s Community-based Health Planning and Services (CHPS) program, adopted as national policy in 1999, brings primary healthcare closer to rural communities through preventive and basic curative care. However, CHPS compounds have limited capacity to manage emergencies, making timely referral to higher-level facilities critical. In Wa West District, Upper West Region, Moving Health, a Ghanaian organization, operates community-run tricycle ambulances to help address transport barriers during emergencies.",
+   "This qualitative study examines Moving Health’s service within the referral pathway in selected CHPS communities in Wa West. It explores who accesses the service, including patients who need referral transport but cannot obtain or use it; how the service coordinates with CHPS compounds and receiving facilities; and what supports its continued operation.",
+   "Through interviews, focus groups, and a review of available program and referral records, the study will engage patients, caregivers, CHPS health workers, ambulance drivers, receiving-facility staff, district officials, and community members. The findings will identify gaps in access and coordination, as well as the conditions needed to sustain the service."]},
+  {id:"e-gold", title:"E-Gold: E-Waste to Gold", short:"E-Gold", when:"Summer 2026 – Fall 2026", s:21, e:28, state:"done",
+   pis:["Dr Elena Victoria Rosca"],
+   body:["Electronic waste is one of the fastest-growing waste streams in the world, yet it contains valuable metals such as gold that often remain unrecovered. In Ghana, informal e-waste processing contributes to environmental pollution, while demand for gold continues to drive environmentally damaging mining activities.",
+   "Our project aims to develop a synthetic biology-based gold recovery platform that transforms electronic waste into a valuable resource. We engineer bacteria to produce gold-binding proteins capable of selectively capturing dissolved gold released from shredded and leached printed circuit boards. By combining urban mining with biomanufacturing, we seek to provide a more sustainable and accessible approach to gold recovery while supporting a circular economy for electronic materials."]},
+  {id:"cancer-burden", title:"Lifestyle-Dependent Cancer Burden in Ghana: A Dynamical Compartmental Model Calibrated to GLOBOCAN Data",
+   short:"Cancer burden model", when:"Summer 2026", s:21, e:24, state:"done",
+   pis:["Dr Patrick Dwomfuor"],
+   body:["Excess body fatness promotes cancer through chronic inflammation, insulin resistance and altered sex-hormone metabolism, but how a population’s rising adiposity translates into the number of cancers it diagnoses, and over what time scales, is poorly understood in sub-Saharan Africa. In Ghana, estimated annual cancer incidence rose from 16,600 in 2008 to 27,260 in 2024 while adult obesity almost doubled and the population aged.",
+   "We formulate a nonautonomous susceptible–active cancer–remission model in which the incidence coefficient depends on obesity, governed by controlled logistic dynamics with an exposure lag, and on population age structure, and calibrate it to five GLOBOCAN editions and United Nations population estimates."]},
+  {id:"detex", title:"Developing a Cell-Free Diagnostic System for Prostate Cancer (DETEX)", short:"DETEX", when:"Fall 2025 – Present", s:12, e:28, state:"live",
+   pis:["Dr Elena Victoria Rosca"],
+   body:["Focused on pioneering diagnostic tools in Africa, this project investigates miRNAs in urine to improve prostate cancer detection and treatment. By using reliable biomarkers found specifically in the urine of prostate cancer patients, we are detecting cancer before it advances.",
+   "DETEX focuses on using cell-free diagnostic systems that make the testing process more comfortable for men, easy for medical professionals to use, as well as give results that can be trusted in order to save millions of lives that are lost annually."]},
+  {id:"pentacone", title:"The Living Pentacone", short:"The Living Pentacone", when:"Summer 2025 – Fall 2025", s:9, e:16, state:"done",
+   pis:["Dr Elena Victoria Rosca"],
+   body:["Coastal defense structures are important in protecting coastal communities from harsh sea conditions, including huge waves and erosion. However, these structures develop microcracks that progressively expand into larger cavities, compromising structural integrity and endangering coastal populations.",
+   "Our team addresses this challenge through a multi-faceted approach centered on engineered <i>Vibrio natriegens</i> bacteria that employ biocementation to repair microcracks before they develop into structural failures. We have also designed an optimized coastal structure with enhanced hydrodynamic properties to mitigate erosion more effectively.",
+   "Our pentacone structure features biosensing capabilities that detect changes in ocean pH and the presence of heavy metals, including mercury, cadmium, and arsenic, providing early warning of environmental deterioration. Coastal degradation often occurs in conjunction with plastic pollution and inadequate ecological monitoring."]},
+  {id:"tumor-immune", title:"Mathematical Modeling of Tumor-Immune Dynamics", short:"Tumor–immune dynamics", when:"Spring 2025 (January – May)", s:4, e:9, state:"done",
+   pis:["Dr Elena Victoria Rosca","Dr Selasi Ocloo"],
+   body:["This project investigates how the immune system interacts with tumor cells using ordinary differential equations mathematical modelling. We develop a set of differential equations that describe the dynamics of tumor cells, natural killer (NK) cells, and cytotoxic T lymphocytes (CTLs). Sensitivity analysis is performed to understand the influence of different parameters on these interactions."]},
+  {id:"hydrogels", title:"Investigating the Water Retention and Absorption of Hydrogels in Loamy Soil", short:"Hydrogels in soil", when:"Fall 2024 (September – December)", s:0, e:4, state:"done",
+   pis:["Dr Elena Victoria Rosca","Dr Selasi Ocloo"],
+   body:["Hydrogels are gaining attention in sustainable agriculture for their ability to enhance soil water retention and absorption. This study investigated the performance of synthetic and natural-synthetic (NAT-SYN) hydrogels composed of polyvinyl alcohol (PVA), Borax, and starch. Four synthetic hydrogel formulations (10% PVA with 10% Borax, 10% PVA with 5% Borax, 5% PVA with 5% Borax, and 5% PVA with 10% Borax) and NAT-SYN hydrogels were evaluated.",
+   "Water retention was assessed by weighing hydrogel samples hourly over 12–24 hours at controlled temperatures (~40 °C), while water absorption was measured at 10-minute intervals until saturation.",
+   "Results revealed that NAT-SYN hydrogels significantly outperformed purely synthetic hydrogels in water retention and absorption, with statistical analyses confirming these differences (p &lt; 0.05). Among synthetic formulations, performance varied depending on polymer and Borax concentrations, with 10% PVA–10% Borax exhibiting superior water retention. NAT-SYN hydrogels also showed the greatest stability in acidic soil conditions, enhancing soil moisture retention while slightly affecting pH. These findings highlight the potential of NAT-SYN hydrogels to improve water management in agriculture, offering an effective solution for enhancing soil sustainability and productivity."]}
+];
+
+// plasmid map: projects in the order they began, arc length from their length in months
+const NICK = {"hydrogels":"Hydrogels","tumor-immune":"Tumor–immune","pentacone":"Pentacone","detex":"DETEX",
+  "cancer-burden":"Cancer burden","e-gold":"E-Gold","last-mile":"Last Mile"};
+const chron = [...P].sort((a,b)=>a.s-b.s || a.e-b.e);
+const parts = chron.map((p,i)=>({p, role: i===0?'ori':i===1?'promoter':i===2?'RBS':'CDS', len: Math.max(4, p.e-p.s)}));
+const TAIL = 9;                                   // open stretch where a terminator would sit
+const total = parts.reduce((n,x)=>n+x.len,0) + TAIL;
+const svg = document.getElementById('map');
+
+const drawMap = () => {
+  const w = svg.clientWidth || 600, small = w < 480;
+  const fs = small ? 12.5 : 14.5, lab = small ? 74 : 112;
+  const R = Math.max(60, Math.min(170, w/2 - lab - 18)), th = small ? 16 : 22;
+  const h = Math.round(2*(R + th/2 + 52)), cx = w/2, cy = h/2;
+  const deg = 360/total, gap = 1.6;
+  const pt = (r,a) => { const t = a*Math.PI/180; return [(cx + r*Math.sin(t)).toFixed(1), (cy - r*Math.cos(t)).toFixed(1)]; };
+  const arc = (r,a0,a1,dir=1) => `A${r} ${r} 0 ${Math.abs(a1-a0)>180?1:0} ${dir} ${pt(r,a1)}`;
+  const shape = (a0,a1,t,head) => {
+    const r1 = R - t/2, r2 = R + t/2, ah = head ? Math.max(a0, a1 - Math.min((a1-a0)*.45, 13/R*180/Math.PI)) : a1;
+    return `M${pt(r2,a0)} ${arc(r2,a0,ah)} L${pt(R,a1)} L${pt(r1,ah)} ${arc(r1,ah,a0,0)} Z`;
+  };
+  let a = 0, out = `<circle cx="${cx}" cy="${cy}" r="${R}" class="bb"/>`;
+  out += `<text x="${cx}" y="${cy-4}" class="pname" style="font-size:${small?26:34}px">pBAA</text>
+    <text x="${cx}" y="${cy+(small?16:22)}" class="psub" style="font-size:${fs-1}px">${chron.length} parts · since Sep 2024</text>`;
+  parts.forEach(({p,role,len})=>{
+    const a0 = a + gap/2, a1 = a + len*deg - gap/2, mid = (a0+a1)/2; a += len*deg;
+    const t = role==='CDS' ? th : th*.6;
+    const s = Math.sin(mid*Math.PI/180), c = Math.cos(mid*Math.PI/180);
+    const anchor = s > .2 ? 'start' : s < -.2 ? 'end' : 'middle';
+    const [lx,ly] = pt(R + th/2 + 16, mid), dy = c < -.5 ? fs+2 : c > .5 ? -fs*.9 : 0;
+    const [l1x,l1y] = pt(R + th/2 + 2, mid), [l2x,l2y] = pt(R + th/2 + 11, mid);
+    out += `<a href="#${p.id}" class="part ${p.state}" aria-label="${role}: ${p.short}, ${p.when}">
+      <title>${role} · ${p.short} · ${p.when}</title>
+      <path d="${shape(a0,a1,t,role==='promoter'||role==='CDS')}"/>
+      <line x1="${l1x}" y1="${l1y}" x2="${l2x}" y2="${l2y}"/>
+      <text x="${lx}" y="${+ly+dy-fs*.15}" text-anchor="${anchor}" style="font-size:${fs}px">${NICK[p.id]||p.short}</text>
+      <text x="${lx}" y="${+ly+dy+fs*.95}" text-anchor="${anchor}" class="role" style="font-size:${fs-2}px">${role}${p.state==='live'?' · ongoing':''}</text>
+    </a>`;
+  });
+  // open end: no terminator, the reading frame keeps going
+  const t0 = a + gap, t1 = 360 - gap*2, tm = (t0+t1)/2;
+  out += `<path d="M${pt(R,t0)} ${arc(R,t0,t1)}" class="tail"/>`;
+  const [tx,ty] = pt(R + th/2 + 14, tm);
+  out += `<text x="${tx}" y="${ty}" text-anchor="end" class="open" style="font-size:${fs-1.5}px">no terminator yet</text>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('height', h);
+  svg.innerHTML = out;
+  showPart(picked?.p.id);
+};
+const mapObs = new ResizeObserver(drawMap);
+mapObs.observe(svg);
+
+// clicking a part of the plasmid reveals that project underneath
+let picked = null;
+const detail = document.getElementById('detail');
+const showPart = id => {
+  picked = parts.find(x => x.p.id === id) || null;
+  svg.classList.toggle('picked', !!picked);
+  svg.querySelectorAll('.part').forEach(a => {
+    const on = !!picked && a.getAttribute('href') === '#'+picked.p.id;
+    a.classList.toggle('sel', on);
+    on ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current');
+  });
+  if (!picked) { detail.innerHTML = '<p class="hint">Click any part of the plasmid to read about that project.</p>'; return; }
+  const {p, role} = picked, i = parts.indexOf(picked), prev = parts[i-1], next = parts[i+1];
+  const tag = x => `${x.role} · ${NICK[x.p.id]||x.p.short}`;
+  detail.innerHTML = `<article>
+    <p class="when"><span class="part-role ${p.state}">${role}</span> · ${p.when}${p.state==='live'?' · ongoing':''}</p>
+    <h3>${p.title}</h3>
+    <p class="pi">Principal investigator${p.pis.length>1?'s':''}: ${p.pis.join(', ')}</p>
+    ${p.body.map(t=>`<p>${t}</p>`).join('')}
+    <div class="pager">${prev?`<a href="#${prev.p.id}">← ${tag(prev)}</a>`:'<span></span>'}<a href="#research">↑ Back to the map</a>${next?`<a href="#${next.p.id}">${tag(next)} →</a>`:''}</div>
+  </article>`;
+};
+
+// previous / next links under each reflection
+const posts = [...document.querySelectorAll('.post')];
+posts.forEach((s,i)=>{
+  const t = x => x.querySelector('h3').textContent;
+  const prev = posts[i-1], next = posts[i+1];
+  s.insertAdjacentHTML('beforeend', `<div class="pager">${prev?`<a href="#${prev.id}">← ${t(prev)}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${t(next)} →</a>`:''}</div>`);
+});
+
+// one page at a time, chosen by the address hash
+const pages = [...document.querySelectorAll('.page')];
+const links = [...document.querySelectorAll('nav a')];
+const base = document.title;
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const proj = parts.find(x => x.p.id === h);
+  if (proj) showPart(proj.p.id);
+  const target = proj ? detail : (h && document.getElementById(h)) || pages[0];
+  const page = target.closest('.page') || pages[0];
+  pages.forEach(p => p.hidden = p !== page);
+  const tab = page.classList.contains('post') ? 'writing' : page.id;
+  links.forEach(a => {
+    const on = a.hash === '#'+tab;
+    a.classList.toggle('on', on);
+    on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+  });
+  const head = page.querySelector('h3, h2');
+  document.title = page === pages[0] ? base : `${head.textContent} · ${base}`;
+  const go = () => target !== page ? target.scrollIntoView() : scrollTo(0, 0);
+  requestAnimationFrame(go); setTimeout(go, 60);
+};
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
