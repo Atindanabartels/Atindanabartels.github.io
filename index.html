@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartels Atindana</title>
-<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Soft lavender clouds drift past a slowly turning sun across the top of every page. Resembles a minimalist academic homepage or personal site.">
+<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Across the top of every page, soft green rod-shaped bacteria carrying plasmids swim past and small plasmid rings tumble, while a miniature plasmid map turns in the corner. Resembles a minimalist academic homepage or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -27,23 +27,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:40px;font-size:16.8px}
 
-/* sky: soft clouds drifting past a sun (a moon at night) */
+/* sky: a microscope field. Engineered bacteria swim past carrying plasmids, loose plasmids tumble, and a small pBAA turns in the corner */
 main{position:relative;z-index:1}
 .sky{position:absolute;top:0;left:0;right:0;height:150px;overflow:hidden;pointer-events:none;z-index:0;
-  --c1:light-dark(#ffffff,#4a4560);--c2:light-dark(#f1eefc,#3a3650);--c3:light-dark(#cbc2f0,#2a2740);
-  --s1:light-dark(#ffe14d,#f3f0e2);--s2:light-dark(#f7b52c,#d9d4c0);--s3:light-dark(#f2893a,#9d98a8)}
-.cloud{position:absolute;left:0;width:var(--w);height:calc(var(--w)*.62);animation:drift var(--d) linear infinite;animation-delay:var(--o);filter:drop-shadow(0 6px 8px light-dark(rgba(110,90,190,.16),rgba(0,0,0,.35)))}
-.cloud i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--c1) 0 30%,var(--c2) 58%,var(--c3) 100%)}
-.cloud i:nth-child(1){left:0;bottom:0;width:100%;height:52%;border-radius:999px}
-.cloud i:nth-child(2){left:14%;bottom:20%;width:44%;height:70%}
-.cloud i:nth-child(3){left:40%;bottom:24%;width:52%;height:76%}
-.cloud i:nth-child(4){left:0;bottom:0;width:100%;height:52%;border-radius:999px;background:linear-gradient(transparent 30%,var(--c3));opacity:.55}
-@keyframes drift{from{transform:translate(-160px,0)}50%{transform:translate(calc(50vw - 80px),-5px)}to{transform:translate(calc(100vw + 20px),0)}}
-.sun{position:absolute;top:22px;right:max(28px,8vw);width:64px;height:64px;animation:spin 60s linear infinite}
-.sun svg{display:block;width:100%;height:100%;overflow:visible}
+  --b1:light-dark(#e6f7ef,#3c5a50);--b2:light-dark(#a8dcc5,#2b4a40);--b3:light-dark(#63b892,#1e3c33);
+  --p1:light-dark(#ece7fc,#4a4560);--p2:light-dark(#c4b9ef,#35314a)}
+.mote{position:absolute;left:0;width:var(--w);animation:drift var(--d) linear infinite;animation-delay:var(--o);filter:drop-shadow(0 5px 6px light-dark(rgba(60,110,100,.18),rgba(0,0,0,.4)))}
+.mote svg{display:block;width:100%;height:auto;overflow:visible;animation:bob var(--b) ease-in-out infinite alternate}
+.mote.ring svg{animation:spin var(--b) linear infinite}
+.mote .tail{transform-box:fill-box;transform-origin:100% 50%;animation:whip .5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-140px,0)}50%{transform:translate(calc(50vw - 70px),-6px)}to{transform:translate(calc(100vw + 20px),0)}}
+@keyframes bob{from{transform:rotate(-5deg) translateY(-3px)}to{transform:rotate(5deg) translateY(3px)}}
+@keyframes whip{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.sky{height:120px}.sun{width:48px;height:48px;top:16px}}
-@media(prefers-reduced-motion:reduce){.cloud{animation-play-state:paused}.sun{animation:none}}
+.pBAA{position:absolute;top:16px;right:max(28px,8vw);width:76px;height:76px}
+.pBAA svg{display:block;width:100%;height:100%;overflow:visible;animation:spin 90s linear infinite}
+@media(max-width:600px){.sky{height:120px}.pBAA{width:54px;height:54px;top:14px}}
+@media(prefers-reduced-motion:reduce){.mote,.mote svg,.mote .tail,.pBAA svg{animation-play-state:paused}}
 nav a{text-decoration:none;padding:10px 2px}
 nav a.on,nav a:hover{text-decoration:underline}
 
@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:va
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="sky" aria-hidden="true"><div class="pBAA"></div></div>
 <main>
   <nav aria-label="Sections">
     <a href="#about" class="on">about</a>
@@ -328,13 +328,27 @@ const drawMap = () => {
 const mapObs = new ResizeObserver(drawMap);
 mapObs.observe(svg);
 
-// sky: clouds at different heights, sizes and speeds; negative delays spread them out from the start
-const CLOUDS = [[14,52,95,-10],[40,78,120,-70],[22,46,80,-35],[62,40,105,-90],[8,60,140,-120],[48,66,110,-15],[30,38,70,-52],[70,56,130,-100]];
+// sky: [kind, top, width, seconds to cross, start offset, wobble seconds]; negative offsets spread them out from the start
+const MOTES = [['b',20,84,110,-20,3.2],['r',58,30,90,-60,26],['b',72,62,130,-95,2.6],['r',12,24,75,-30,22],
+  ['b',40,96,150,-125,3.8],['r',86,34,100,-5,30],['b',6,56,95,-72,2.9],['r',34,26,85,-46,24]];
+const BUG = `<svg viewBox="0 0 110 44"><path class="tail" d="M32 22 C27 13 21 13 16 22 S5 31 0 22" style="fill:none;stroke:var(--b3);stroke-width:3.2;stroke-linecap:round"/>
+  <rect x="30" y="6" width="76" height="32" rx="16" style="fill:url(#bugfill)"/><ellipse cx="60" cy="13" rx="24" ry="3.5" style="fill:var(--b1);opacity:.85"/>
+  <circle cx="84" cy="25" r="5.5" style="fill:none;stroke:var(--acc);stroke-width:2.2"/><circle cx="50" cy="27" r="2" style="fill:var(--b3)"/><circle cx="64" cy="30" r="1.6" style="fill:var(--b3)"/></svg>`;
+const RING = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" style="fill:none;stroke:url(#ringfill);stroke-width:6"/>
+  <circle cx="20" cy="20" r="14" pathLength="100" style="fill:none;stroke:var(--acc);stroke-width:6;stroke-dasharray:16 84"/>
+  <circle cx="20" cy="20" r="14" pathLength="100" style="fill:none;stroke:var(--b3);stroke-width:6;stroke-dasharray:10 90;stroke-dashoffset:-50"/></svg>`;
 const sky = document.querySelector('.sky');
-sky.insertAdjacentHTML('afterbegin', CLOUDS.map(([top,w,d,o]) =>
-  `<div class="cloud" style="top:${top}px;--w:${w}px;--d:${d}s;--o:${o}s"><i></i><i></i><i></i><i></i></div>`).join(''));
-const rays = Array.from({length:14}, (_,k) => { const a = k/14*2*Math.PI; return `<circle cx="${(50+38*Math.cos(a)).toFixed(1)}" cy="${(50+38*Math.sin(a)).toFixed(1)}" r="11" style="fill:var(--s3)"/>`; }).join('');
-sky.querySelector('.sun').innerHTML = `<svg viewBox="0 0 100 100"><defs><radialGradient id="sg" cx="38%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".7" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></radialGradient></defs>${rays}<circle cx="50" cy="50" r="40" style="fill:var(--s3)"/><circle cx="50" cy="50" r="33" fill="url(#sg)"/></svg>`;
+sky.insertAdjacentHTML('afterbegin',
+  `<svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="bugfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".55" style="stop-color:var(--b2)"/><stop offset="1" style="stop-color:var(--b3)"/></linearGradient>
+    <linearGradient id="ringfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>` +
+  MOTES.map(([k,top,w,d,o,b]) => `<div class="mote ${k==='r'?'ring':'bug'}" style="top:${top}px;--w:${w}px;--d:${d}s;--o:${o}s;--b:${b}s">${k==='r'?RING:BUG}</div>`).join(''));
+// the corner plasmid echoes the research map: ori, promoter, RBS, CDS ... and an open, dotted end
+const SEG = [[0,6,'--ink',7],[8,14,'--ink',4],[16,23,'--ink',4],[25,45,'--acc',9],[47,53,'--ink',9],[55,64,'--ink',9],[66,86,'--acc',9]];
+const at = f => { const t = f*2*Math.PI - Math.PI/2; return `${(50+36*Math.cos(t)).toFixed(1)} ${(50+36*Math.sin(t)).toFixed(1)}`; };
+sky.querySelector('.pBAA').innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" style="fill:none;stroke:var(--line);stroke-width:2"/>
+  <g transform="rotate(-90 50 50)">${SEG.map(([a,b,c,w]) => `<circle cx="50" cy="50" r="36" pathLength="100" style="fill:none;stroke:var(${c});stroke-width:${w};stroke-dasharray:${b-a} ${100-(b-a)};stroke-dashoffset:${-a}"/>`).join('')}</g>
+  <path d="M${at(.885)} A36 36 0 0 1 ${at(.985)}" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:.5 6"/></svg>`;
 
 // clicking a part of the plasmid reveals that project underneath
 let picked = null;
