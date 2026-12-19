@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartels Atindana</title>
-<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a menu drawn as a glossy, sun-like circular plasmid with a scalloped orange rim whose four arrow segments are about, research, writing and contact, with the name in its centre; on narrow screens the chip shrinks to slim edge channels. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. The background looks like a microfluidic chip seen from above, with etched channels, a serpentine mixer, a pillar chamber and ports, and dots flowing slowly through the channels. Resembles a minimalist academic homepage or personal site.">
+<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a menu drawn as a circular plasmid whose four arrow segments are about, research, writing and contact, with the name in its centre; on narrow screens the chip shrinks to slim edge channels. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. The background looks like a microfluidic chip seen from above, with etched channels, a serpentine mixer, a pillar chamber and ports, and dots flowing slowly through the channels. Resembles a minimalist academic homepage or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -26,21 +26,17 @@ a:hover{text-decoration-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
 
 nav{display:flex;justify-content:center;margin:-8px 0 28px}
-#ring{display:block;width:min(320px,88vw);height:auto;overflow:visible;filter:drop-shadow(0 8px 10px light-dark(rgba(125,100,210,.24),rgba(0,0,0,.55)))}
+#ring{display:block;width:min(320px,88vw);height:auto;overflow:visible}
 #ring a{text-decoration:none;cursor:pointer}
-#ring .bb{fill:none;stroke:light-dark(#f3d9b0,#5a4632);stroke-width:1.5}
-#ring .band{fill:url(#sunband);transition:filter .2s}
-#ring .petals{fill:#f2893a}
-#ring .shine{fill:none;stroke:#fffbe6;stroke-width:2.5;stroke-linecap:round;opacity:.55}
+#ring .bb{fill:none;stroke:var(--line);stroke-width:1.5}
+#ring .seg path:first-child{fill:var(--ink);transition:fill .2s,opacity .2s}
 #ring .lp{fill:none}
 #ring .seg text{fill:var(--ink);font-size:17px;letter-spacing:.03em}
-#ring .seg.on .band{fill:url(#sunon)}
-#ring .seg.on .petals{fill:#d9531e}
-#ring .seg.on text{fill:light-dark(#c4501c,#ffad6b)}
-#ring .seg:hover .band,#ring .seg:hover .petals{filter:brightness(1.08) saturate(1.1)}
-#ring .seg:hover text{fill:light-dark(#c4501c,#ffad6b)}
+#ring .seg.on path:first-child,#ring .seg.on text{fill:var(--acc)}
+#ring .seg:hover path:first-child{fill:var(--acc);opacity:.7}
+#ring .seg:hover text{fill:var(--acc)}
 #ring a:focus-visible{outline:none}
-#ring .seg:focus-visible .band{stroke:var(--acc);stroke-width:3;stroke-linejoin:round}
+#ring .seg:focus-visible path:first-child{stroke:var(--acc);stroke-width:3;stroke-linejoin:round}
 #ring .hub:focus-visible .hit{stroke:var(--acc);stroke-width:2}
 #ring .hit{fill:transparent}
 #ring .nm{text-anchor:middle;font-size:23px;font-weight:500;fill:var(--ink)}
@@ -345,19 +341,14 @@ const ring = document.getElementById('ring');
   const cx = 160, cy = 150, R = 100, th = 20, span = 90, gap = 10;
   const P = (r,a) => { const t = a*Math.PI/180; return `${(cx + r*Math.sin(t)).toFixed(1)} ${(cy - r*Math.cos(t)).toFixed(1)}`; };
   const A = (r,a1,sw=1) => `A${r} ${r} 0 0 ${sw} ${P(r,a1)}`;
-  // a glossy, sun-like plasmid: warm gradient band, scalloped rim, soft highlight
-  const grad = (id, stops) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx - 34}" cy="${cy - 44}" r="${R*1.55}">${stops.map(([o,c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`;
-  let out = `<defs>${grad('sunband', [[0,'#fff4b0'],[.35,'#ffd93b'],[.75,'#f8b12e'],[1,'#f0912f']])}${grad('sunon', [[0,'#ffd27a'],[.4,'#fb9a3c'],[.8,'#ee6f2a'],[1,'#d9531e']])}</defs>
-    <circle cx="${cx}" cy="${cy}" r="${R}" class="bb"/>`;
+  let out = `<circle cx="${cx}" cy="${cy}" r="${R}" class="bb"/>`;
   TABS.forEach((t,i) => {
     const a0 = i*span - span/2 + gap/2, a1 = a0 + span - gap, ah = a1 - 12, r1 = R - th/2, r2 = R + th/2;
     const seg = `M${P(r2,a0)} ${A(r2,ah)} L${P(r2 + 5,ah)} L${P(R,a1)} L${P(r1 - 5,ah)} L${P(r1,ah)} ${A(r1,a0,0)} Z`;
     const bottom = Math.cos((a0+a1)/2*Math.PI/180) < -.3;            // flip the label so it never reads upside down
-    const lr = bottom ? r2 + 32 : r2 + 17;
+    const lr = bottom ? r2 + 25 : r2 + 11;
     const lp = bottom ? `M${P(lr,a1)} ${A(lr,a0,0)}` : `M${P(lr,a0)} ${A(lr,a1)}`;
-    const petals = []; for (let a = a0 + 3; a <= ah + 1; a += 5.6) { const [x,y] = P(r2 - 2, a).split(' '); petals.push(`<circle cx="${x}" cy="${y}" r="7.2"/>`); }
-    const shine = `M${P(R + 3, a0 + 4)} ${A(R + 3, ah - 3)}`;
-    out += `<a href="#${t}" class="seg" aria-label="${t[0].toUpperCase()+t.slice(1)}"><g class="petals">${petals.join('')}</g><path d="${seg}" class="band"/><path d="${shine}" class="shine"/><path id="lp${i}" d="${lp}" class="lp"/>
+    out += `<a href="#${t}" class="seg" aria-label="${t[0].toUpperCase()+t.slice(1)}"><path d="${seg}"/><path id="lp${i}" d="${lp}" class="lp"/>
       <text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${t}</textPath></text></a>`;
   });
   out += `<a href="#about" class="hub" aria-label="Bartels Atindana, home"><circle cx="${cx}" cy="${cy}" r="${R - th}" class="hit"/>
