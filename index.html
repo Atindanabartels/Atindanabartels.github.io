@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartels Atindana</title>
-<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Across the top of every page, soft green rod-shaped bacteria carrying plasmids swim past and small plasmid rings tumble, while a miniature plasmid map turns in the corner. Resembles a minimalist academic homepage or personal site.">
+<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a menu drawn as a circular plasmid whose four arrow segments are about, research, writing and contact, with the name in its centre; on narrow screens the chip shrinks to slim edge channels. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. The background looks like a microfluidic chip seen from above, with etched channels, a serpentine mixer, a pillar chamber and ports, and dots flowing slowly through the channels. Resembles a minimalist academic homepage or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -25,27 +25,38 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-und
 a:hover{text-decoration-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
 
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:40px;font-size:16.8px}
+nav{display:flex;justify-content:center;margin:-8px 0 28px}
+#ring{display:block;width:min(320px,88vw);height:auto;overflow:visible}
+#ring a{text-decoration:none;cursor:pointer}
+#ring .bb{fill:none;stroke:var(--line);stroke-width:1.5}
+#ring .seg path:first-child{fill:var(--ink);transition:fill .2s,opacity .2s}
+#ring .lp{fill:none}
+#ring .seg text{fill:var(--ink);font-size:17px;letter-spacing:.03em}
+#ring .seg.on path:first-child,#ring .seg.on text{fill:var(--acc)}
+#ring .seg:hover path:first-child{fill:var(--acc);opacity:.7}
+#ring .seg:hover text{fill:var(--acc)}
+#ring a:focus-visible{outline:none}
+#ring .seg:focus-visible path:first-child{stroke:var(--acc);stroke-width:3;stroke-linejoin:round}
+#ring .hub:focus-visible .hit{stroke:var(--acc);stroke-width:2}
+#ring .hit{fill:transparent}
+#ring .nm{text-anchor:middle;font-size:23px;font-weight:500;fill:var(--ink)}
+#ring .tag{text-anchor:middle;font-size:13px;font-style:italic;fill:var(--mute)}
 
-/* sky: a microscope field. Engineered bacteria swim past carrying plasmids, loose plasmids tumble, and a small pBAA turns in the corner */
+/* background: a microfluidic chip seen from above */
 main{position:relative;z-index:1}
-.sky{position:absolute;top:0;left:0;right:0;height:150px;overflow:hidden;pointer-events:none;z-index:0;
-  --b1:light-dark(#e6f7ef,#3c5a50);--b2:light-dark(#a8dcc5,#2b4a40);--b3:light-dark(#63b892,#1e3c33);
-  --p1:light-dark(#ece7fc,#4a4560);--p2:light-dark(#c4b9ef,#35314a)}
-.mote{position:absolute;left:0;width:var(--w);animation:drift var(--d) linear infinite;animation-delay:var(--o);filter:drop-shadow(0 5px 6px light-dark(rgba(60,110,100,.18),rgba(0,0,0,.4)))}
-.mote svg{display:block;width:100%;height:auto;overflow:visible;animation:bob var(--b) ease-in-out infinite alternate}
-.mote.ring svg{animation:spin var(--b) linear infinite}
-.mote .tail{transform-box:fill-box;transform-origin:100% 50%;animation:whip .5s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-140px,0)}50%{transform:translate(calc(50vw - 70px),-6px)}to{transform:translate(calc(100vw + 20px),0)}}
-@keyframes bob{from{transform:rotate(-5deg) translateY(-3px)}to{transform:rotate(5deg) translateY(3px)}}
-@keyframes whip{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.pBAA{position:absolute;top:16px;right:max(28px,8vw);width:76px;height:76px}
-.pBAA svg{display:block;width:100%;height:100%;overflow:visible;animation:spin 90s linear infinite}
-@media(max-width:600px){.sky{height:120px}.pBAA{width:54px;height:54px;top:14px}}
-@media(prefers-reduced-motion:reduce){.mote,.mote svg,.mote .tail,.pBAA svg{animation-play-state:paused}}
-nav a{text-decoration:none;padding:10px 2px}
-nav a.on,nav a:hover{text-decoration:underline}
+#chip{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  --chan:light-dark(#d9e5e9,#26312f);--core:light-dark(#eef5f7,#1b2422);--port:light-dark(#c8d8dd,#33403d)}
+#chip .edge{fill:none;stroke:var(--chan);stroke-width:1.5}
+#chip .chan{fill:none;stroke:var(--chan);stroke-width:var(--cw,9px);stroke-linecap:round;stroke-linejoin:round}
+#chip .core{fill:none;stroke:var(--core);stroke-width:var(--kw,4px);stroke-linecap:round;stroke-linejoin:round}
+#chip .room{fill:var(--core);stroke:var(--chan);stroke-width:3}
+#chip .pil{fill:var(--chan)}
+#chip .flow{fill:none;stroke:var(--acc);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 26;opacity:.45;animation:flow linear infinite}
+#chip .port{fill:var(--bg);stroke:var(--port);stroke-width:3}
+#chip .pin{fill:var(--port)}
+@keyframes flow{to{stroke-dashoffset:-52}}
+@media(max-width:860px){#chip{--cw:6px;--kw:2px}#chip .flow{stroke-width:2.4}}
+@media(prefers-reduced-motion:reduce){#chip .flow{animation:none}}
 
 section{margin:0 0 56px}
 h2{font-size:22px;font-weight:500;margin:0 0 16px;letter-spacing:-0.01em}
@@ -126,14 +137,9 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:va
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="pBAA"></div></div>
+<svg id="chip" aria-hidden="true"></svg>
 <main>
-  <nav aria-label="Sections">
-    <a href="#about" class="on">about</a>
-    <a href="#research">research</a>
-    <a href="#writing">writing</a>
-    <a href="#contact">contact</a>
-  </nav>
+  <nav aria-label="Sections"><svg id="ring"></svg></nav>
 
   <section class="page" id="about">
     <figure class="portrait">
@@ -328,27 +334,62 @@ const drawMap = () => {
 const mapObs = new ResizeObserver(drawMap);
 mapObs.observe(svg);
 
-// sky: [kind, top, width, seconds to cross, start offset, wobble seconds]; negative offsets spread them out from the start
-const MOTES = [['b',20,84,110,-20,3.2],['r',58,30,90,-60,26],['b',72,62,130,-95,2.6],['r',12,24,75,-30,22],
-  ['b',40,96,150,-125,3.8],['r',86,34,100,-5,30],['b',6,56,95,-72,2.9],['r',34,26,85,-46,24]];
-const BUG = `<svg viewBox="0 0 110 44"><path class="tail" d="M32 22 C27 13 21 13 16 22 S5 31 0 22" style="fill:none;stroke:var(--b3);stroke-width:3.2;stroke-linecap:round"/>
-  <rect x="30" y="6" width="76" height="32" rx="16" style="fill:url(#bugfill)"/><ellipse cx="60" cy="13" rx="24" ry="3.5" style="fill:var(--b1);opacity:.85"/>
-  <circle cx="84" cy="25" r="5.5" style="fill:none;stroke:var(--acc);stroke-width:2.2"/><circle cx="50" cy="27" r="2" style="fill:var(--b3)"/><circle cx="64" cy="30" r="1.6" style="fill:var(--b3)"/></svg>`;
-const RING = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" style="fill:none;stroke:url(#ringfill);stroke-width:6"/>
-  <circle cx="20" cy="20" r="14" pathLength="100" style="fill:none;stroke:var(--acc);stroke-width:6;stroke-dasharray:16 84"/>
-  <circle cx="20" cy="20" r="14" pathLength="100" style="fill:none;stroke:var(--b3);stroke-width:6;stroke-dasharray:10 90;stroke-dashoffset:-50"/></svg>`;
-const sky = document.querySelector('.sky');
-sky.insertAdjacentHTML('afterbegin',
-  `<svg width="0" height="0" style="position:absolute"><defs>
-    <linearGradient id="bugfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".55" style="stop-color:var(--b2)"/><stop offset="1" style="stop-color:var(--b3)"/></linearGradient>
-    <linearGradient id="ringfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>` +
-  MOTES.map(([k,top,w,d,o,b]) => `<div class="mote ${k==='r'?'ring':'bug'}" style="top:${top}px;--w:${w}px;--d:${d}s;--o:${o}s;--b:${b}s">${k==='r'?RING:BUG}</div>`).join(''));
-// the corner plasmid echoes the research map: ori, promoter, RBS, CDS ... and an open, dotted end
-const SEG = [[0,6,'--ink',7],[8,14,'--ink',4],[16,23,'--ink',4],[25,45,'--acc',9],[47,53,'--ink',9],[55,64,'--ink',9],[66,86,'--acc',9]];
-const at = f => { const t = f*2*Math.PI - Math.PI/2; return `${(50+36*Math.cos(t)).toFixed(1)} ${(50+36*Math.sin(t)).toFixed(1)}`; };
-sky.querySelector('.pBAA').innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" style="fill:none;stroke:var(--line);stroke-width:2"/>
-  <g transform="rotate(-90 50 50)">${SEG.map(([a,b,c,w]) => `<circle cx="50" cy="50" r="36" pathLength="100" style="fill:none;stroke:var(${c});stroke-width:${w};stroke-dasharray:${b-a} ${100-(b-a)};stroke-dashoffset:${-a}"/>`).join('')}</g>
-  <path d="M${at(.885)} A36 36 0 0 1 ${at(.985)}" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:.5 6"/></svg>`;
+// menu: a plasmid whose four coding sequences are the site's pages, read clockwise from the top
+const TABS = ['about','research','writing','contact'];
+const ring = document.getElementById('ring');
+{
+  const cx = 160, cy = 150, R = 100, th = 20, span = 90, gap = 10;
+  const P = (r,a) => { const t = a*Math.PI/180; return `${(cx + r*Math.sin(t)).toFixed(1)} ${(cy - r*Math.cos(t)).toFixed(1)}`; };
+  const A = (r,a1,sw=1) => `A${r} ${r} 0 0 ${sw} ${P(r,a1)}`;
+  let out = `<circle cx="${cx}" cy="${cy}" r="${R}" class="bb"/>`;
+  TABS.forEach((t,i) => {
+    const a0 = i*span - span/2 + gap/2, a1 = a0 + span - gap, ah = a1 - 12, r1 = R - th/2, r2 = R + th/2;
+    const seg = `M${P(r2,a0)} ${A(r2,ah)} L${P(r2 + 5,ah)} L${P(R,a1)} L${P(r1 - 5,ah)} L${P(r1,ah)} ${A(r1,a0,0)} Z`;
+    const bottom = Math.cos((a0+a1)/2*Math.PI/180) < -.3;            // flip the label so it never reads upside down
+    const lr = bottom ? r2 + 25 : r2 + 11;
+    const lp = bottom ? `M${P(lr,a1)} ${A(lr,a0,0)}` : `M${P(lr,a0)} ${A(lr,a1)}`;
+    out += `<a href="#${t}" class="seg" aria-label="${t[0].toUpperCase()+t.slice(1)}"><path d="${seg}"/><path id="lp${i}" d="${lp}" class="lp"/>
+      <text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${t}</textPath></text></a>`;
+  });
+  out += `<a href="#about" class="hub" aria-label="Bartels Atindana, home"><circle cx="${cx}" cy="${cy}" r="${R - th}" class="hit"/>
+    <text x="${cx}" y="${cy - 4}" class="nm">Bartels</text><text x="${cx}" y="${cy + 22}" class="nm">Atindana</text></a>`;
+  ring.setAttribute('viewBox', '0 0 320 300');
+  ring.innerHTML = out;
+}
+
+// background: a microfluidic chip with etched channels, a serpentine mixer, a trap chamber and cells flowing through
+const chip = document.getElementById('chip');
+const drawChip = () => {
+  const W = innerWidth, H = Math.max(innerHeight, 500), m = Math.max(0, (W - 600)/2), wide = m > 130;
+  const chans = [], ports = [];
+  // left serpentine mixer
+  const xa = wide ? 40 : 8, xb = Math.min(m - 40, 210), turn = 16;
+  let d = `M${xa} 80 L${xa} 150`, y = 150;
+  ports.push([xa, 80]);
+  while (wide && y < H*0.58) {
+    d += ` L${xb} ${y} A${turn} ${turn} 0 0 1 ${xb} ${y + 2*turn} L${xa} ${y + 2*turn} A${turn} ${turn} 0 0 0 ${xa} ${y + 4*turn}`;
+    y += 4*turn;
+  }
+  d += ` L${xa} ${H - 80}`; ports.push([xa, H - 80]); chans.push(d);
+  // right side: two inlets meet, run into a chamber of pillars, then out
+  const xr = wide ? W - m/2 : W - 8, cw = wide ? Math.min(m - 60, 120) : 8, top = H*0.34, ch = wide ? 150 : 90;
+  if (wide) { chans.push(`M${xr - 36} 70 L${xr - 36} 100 Q${xr - 36} 124 ${xr} 132 Q${xr + 36} 124 ${xr + 36} 100 L${xr + 36} 70`); ports.push([xr - 36, 70], [xr + 36, 70]); }
+  else ports.push([xr, 90]);
+  chans.push(`M${xr} ${wide ? 132 : 90} L${xr} ${top}`, `M${xr} ${top + ch} L${xr} ${H - 80}`);
+  ports.push([xr, H - 80]);
+  // a cross channel that runs under the page between the two sides
+  if (wide) chans.push(`M${xa} ${H*0.8} L${xr} ${H*0.8}`);
+  const pillars = [];
+  if (wide) for (let py = top + 20; py < top + ch - 10; py += 18) for (let px = xr - cw/2 + 16; px < xr + cw/2 - 8; px += 18) pillars.push(`<circle cx="${px}" cy="${py}" r="3.2" class="pil"/>`);
+  chip.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  chip.innerHTML = `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="22" class="edge"/>
+    ${chans.map(c => `<path d="${c}" class="chan"/>`).join('')}${chans.map(c => `<path d="${c}" class="core"/>`).join('')}
+    <rect x="${xr - cw/2}" y="${top}" width="${cw}" height="${ch}" rx="${wide ? 12 : 6}" class="room"/>${pillars.join('')}
+    ${chans.map((c,i) => `<path d="${c}" class="flow" style="animation-duration:${2.4 + i*.5}s"/>`).join('')}
+    ${ports.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="${wide ? 10 : 7}" class="port"/><circle cx="${x}" cy="${y}" r="${wide ? 3.5 : 2.5}" class="pin"/>`).join('')}`;
+};
+addEventListener('resize', drawChip);
+drawChip();
 
 // clicking a part of the plasmid reveals that project underneath
 let picked = null;
@@ -383,7 +424,7 @@ posts.forEach((s,i)=>{
 
 // one page at a time, chosen by the address hash
 const pages = [...document.querySelectorAll('.page')];
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('#ring .seg')];
 const base = document.title;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -394,7 +435,7 @@ const route = () => {
   pages.forEach(p => p.hidden = p !== page);
   const tab = page.classList.contains('post') ? 'writing' : page.id;
   links.forEach(a => {
-    const on = a.hash === '#'+tab;
+    const on = a.getAttribute('href') === '#'+tab;
     a.classList.toggle('on', on);
     on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
   });
