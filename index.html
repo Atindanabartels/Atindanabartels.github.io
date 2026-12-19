@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartels Atindana</title>
-<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Resembles a minimalist academic homepage or personal site.">
+<meta name="claude:search" content="An engineering student's personal research portfolio in a single narrow, centred column on an off-white page, set in EB Garamond. A stage photo of the student pitching, then a warm first-person introduction about growing questions from home, a health startup and policy, with a Nkrumah quote, leads into a circular plasmid map of seven projects from 2024 to 2027, drawn as an origin, a promoter, a ribosome binding site and coding sequences with no terminator; clicking a part reveals that project's period, investigators and description beneath the map. The projects cover diagnostics, synthetic biology, health systems and mathematical modelling. The site is split into separate pages chosen from a centred top menu: about, research, writing and contact. The writing page lists four public policy course reflections on African health policy, each opening as its own page with previous and next links. Soft lavender clouds drift past a slowly turning sun across the top of every page. Resembles a minimalist academic homepage or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -26,6 +26,24 @@ a:hover{text-decoration-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
 
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:40px;font-size:16.8px}
+
+/* sky: soft clouds drifting past a sun (a moon at night) */
+main{position:relative;z-index:1}
+.sky{position:absolute;top:0;left:0;right:0;height:150px;overflow:hidden;pointer-events:none;z-index:0;
+  --c1:light-dark(#ffffff,#4a4560);--c2:light-dark(#f1eefc,#3a3650);--c3:light-dark(#cbc2f0,#2a2740);
+  --s1:light-dark(#ffe14d,#f3f0e2);--s2:light-dark(#f7b52c,#d9d4c0);--s3:light-dark(#f2893a,#9d98a8)}
+.cloud{position:absolute;left:0;width:var(--w);height:calc(var(--w)*.62);animation:drift var(--d) linear infinite;animation-delay:var(--o);filter:drop-shadow(0 6px 8px light-dark(rgba(110,90,190,.16),rgba(0,0,0,.35)))}
+.cloud i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--c1) 0 30%,var(--c2) 58%,var(--c3) 100%)}
+.cloud i:nth-child(1){left:0;bottom:0;width:100%;height:52%;border-radius:999px}
+.cloud i:nth-child(2){left:14%;bottom:20%;width:44%;height:70%}
+.cloud i:nth-child(3){left:40%;bottom:24%;width:52%;height:76%}
+.cloud i:nth-child(4){left:0;bottom:0;width:100%;height:52%;border-radius:999px;background:linear-gradient(transparent 30%,var(--c3));opacity:.55}
+@keyframes drift{from{transform:translate(-160px,0)}50%{transform:translate(calc(50vw - 80px),-5px)}to{transform:translate(calc(100vw + 20px),0)}}
+.sun{position:absolute;top:22px;right:max(28px,8vw);width:64px;height:64px;animation:spin 60s linear infinite}
+.sun svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.sky{height:120px}.sun{width:48px;height:48px;top:16px}}
+@media(prefers-reduced-motion:reduce){.cloud{animation-play-state:paused}.sun{animation:none}}
 nav a{text-decoration:none;padding:10px 2px}
 nav a.on,nav a:hover{text-decoration:underline}
 
@@ -108,6 +126,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:va
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
 <main>
   <nav aria-label="Sections">
     <a href="#about" class="on">about</a>
@@ -308,6 +327,14 @@ const drawMap = () => {
 };
 const mapObs = new ResizeObserver(drawMap);
 mapObs.observe(svg);
+
+// sky: clouds at different heights, sizes and speeds; negative delays spread them out from the start
+const CLOUDS = [[14,52,95,-10],[40,78,120,-70],[22,46,80,-35],[62,40,105,-90],[8,60,140,-120],[48,66,110,-15],[30,38,70,-52],[70,56,130,-100]];
+const sky = document.querySelector('.sky');
+sky.insertAdjacentHTML('afterbegin', CLOUDS.map(([top,w,d,o]) =>
+  `<div class="cloud" style="top:${top}px;--w:${w}px;--d:${d}s;--o:${o}s"><i></i><i></i><i></i><i></i></div>`).join(''));
+const rays = Array.from({length:14}, (_,k) => { const a = k/14*2*Math.PI; return `<circle cx="${(50+38*Math.cos(a)).toFixed(1)}" cy="${(50+38*Math.sin(a)).toFixed(1)}" r="11" style="fill:var(--s3)"/>`; }).join('');
+sky.querySelector('.sun').innerHTML = `<svg viewBox="0 0 100 100"><defs><radialGradient id="sg" cx="38%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".7" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></radialGradient></defs>${rays}<circle cx="50" cy="50" r="40" style="fill:var(--s3)"/><circle cx="50" cy="50" r="33" fill="url(#sg)"/></svg>`;
 
 // clicking a part of the plasmid reveals that project underneath
 let picked = null;
